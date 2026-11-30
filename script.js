@@ -205,29 +205,29 @@ let parrotList = [
   {breed:"Budgerigar / Budgie", price:130, desc:"A small, lively and easy to train parrot.", image:"https://images.unsplash.com/photo-1549608276-5786777e6587?w=600&q=80", bodyColor:"#00CC66", accentColor:"#FFFF00"},
   {breed:"Cockatiel", price:145, desc:"Grey cockatiel with orange cheeks, gentle.", image:"https://images.unsplash.com/photo-1522858547137-f1dcec554f55?w=600&q=80", bodyColor:"#999999", accentColor:"#FF9900"},
   {breed:"Amazon Parrot", price:210, desc:"A sociable green parrot, great talker.", image:"https://images.unsplash.com/photo-1591198936750-16d8e15edb9e?w=600&q=80", bodyColor:"#009900", accentColor:"#FF0000"},
-  {breed:"Sun Conure", price:198, desc:"A brilliant orange and yellow conure.", image:"https://images.unsplash.com/photo-1619468005516-1a8a0a0a0a0a?w=600&q=80", bodyColor:"#FF9900", accentColor:"#FFFF00"},
-  {breed:"Lovebird", price:135, desc:"A small, affectionate and colourful parrot.", image:"https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=600&q=80", bodyColor:"#FF3399", accentColor:"#00CCFF"},
-  {breed:"White Cockatoo", price:220, desc:"An elegant all-white cockatoo, very cuddly.", image:"https://images.unsplash.com/photo-1574068468668-a05a11f871da?w=600&q=80", bodyColor:"#FFFFFF", accentColor:"#FFCC00"},
-  {breed:"Scarlet Macaw", price:250, desc:"Bright red, yellow and blue large macaw.", image:"https://images.unsplash.com/photo-1589656966895-2f33e7653819?w=600&q=80", bodyColor:"#FF0000", accentColor:"#FFCC00"},
-  {breed:"Green Cheeked Conure", price:155, desc:"Playful, quiet and great for families.", image:"https://images.unsplash.com/photo-1605092676920-8ac5ae40c0d8?w=600&q=80", bodyColor:"#009900", accentColor:"#FF6600"},
-  {breed:"Eclectus Parrot", price:240, desc:"Male is green, female is red, very calm.", image:"https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&q=80&sat=-100", bodyColor:"#00AA00", accentColor:"#FF0000"},
-  {breed:"Ringneck Parakeet", price:165, desc:"Green parakeet with a red ring, smart.", image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&q=80", bodyColor:"#00CC66", accentColor:"#FF0000"},
-  {breed:"Quaker Parrot", price:140, desc:"Chatty, funny and loves attention.", image:"https://images.unsplash.com/photo-1444464666168-49d633b86797?w=600&q=80", bodyColor:"#00AA00", accentColor:"#00CCFF"},
-  {breed:"Caique Parrot", price:185, desc:"Clown of parrots, loves to play and bounce.", image:"https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&q=80&crop=entropy", bodyColor:"#FF9900", accentColor:"#FFFFFF"},
-  {breed:"Pionus Parrot", price:195, desc:"Quiet, gentle and easy to keep.", image:"https://images.unsplash.com/photo-1552727451-6f5671e14d83?w=600&q=80&crop=top", bodyColor:"#0066CC", accentColor:"#FF0000"},
-  {breed:"Senegal Parrot", price:170, desc:"Small, calm and good for apartments.", image:"https://images.unsplash.com/photo-1522858547137-f1dcec554f55?w=600&q=80&crop=entropy", bodyColor:"#009900", accentColor:"#FFCC00"},
-  {breed:"Jardine Parrot", price:190, desc:"Orange head, smart and active.", image:"https://images.unsplash.com/photo-1549608276-5786777e6587?w=600&q=80&crop=top", bodyColor:"#FF6600", accentColor:"#009900"},
-  {breed:"Meyers Parrot", price:175, desc:"Brown and green, quiet and friendly.", image:"https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&q=80&fit=crop", bodyColor:"#8B4513", accentColor:"#00CC66"},
-  {breed:"Hahn's Macaw", price:230, desc:"Smallest macaw, big personality.", image:"https://images.unsplash.com/photo-1589656966895-2f33e7653819?w=600&q=80&crop=entropy", bodyColor:"#009900", accentColor:"#FF0000"},
-  {breed:"Yellow Naped Amazon", price:225, desc:"Yellow head, excellent talker.", image:"https://images.unsplash.com/photo-1591198936750-16d8e15edb9e?w=600&q=80&crop=top", bodyColor:"#009900", accentColor:"#FFFF00"},
-  {breed:"Double Yellow Head Amazon", price:235, desc:"Bright yellow head, very social.", image:"https://images.unsplash.com/photo-1619468005516-1a8a0a0a0a0a?w=600&q=80&crop=entropy", bodyColor:"#009900", accentColor:"#FFFF00"},
-  {breed:"Blue Fronted Amazon", price:215, desc:"Blue forehead, playful and talkative.", image:"https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=600&q=80&crop=top", bodyColor:"#009900", accentColor:"#0066FF"},
-  {breed:"Red Lored Amazon", price:205, desc:"Red forehead, gentle and funny.", image:"https://images.unsplash.com/photo-1574068468668-a05a11f871da?w=600&q=80&crop=entropy", bodyColor:"#009900", accentColor:"#FF0000"},
-  {breed:"Galah Cockatoo", price:200, desc:"Pink and grey, very affectionate.", image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&q=80&crop=entropy", bodyColor:"#FF99CC", accentColor:"#999999"},
-  {breed:"Sulphur Crested Cockatoo", price:245, desc:"White with yellow crest, very loud.", image:"https://images.unsplash.com/photo-1444464666168-49d633b86797?w=600&q=80&crop=entropy", bodyColor:"#FFFFFF", accentColor:"#FFCC00"},
-  {breed:"Major Mitchell Cockatoo", price:252, desc:"Pink and white, beautiful and rare.", image:"https://images.unsplash.com/photo-1605092676920-8ac5ae40c0d8?w=600&q=80&crop=entropy", bodyColor:"#FF99CC", accentColor:"#FFFFFF"},
-  {breed:"Pineapple Conure", price:150, desc:"Colourful conure, cuddly and sweet.", image:"https://images.unsplash.com/photo-1552727451-6f5671e14d83?w=600&q=80&crop=entropy", bodyColor:"#FF9900", accentColor:"#009900"},
-  {breed:"Turquoise Conure", price:160, desc:"Blue-green conure, calm and loving.", image:"https://images.unsplash.com/photo-1522858547137-f1dcec554f55?w=600&q=80&fit=crop", bodyColor:"#00CCCC", accentColor:"#009900"},
+  {breed:"Sun Conure", price:198, desc:"A brilliant orange and yellow conure.", image:"https://images.unsplash.com/photo-1452570053594-1b985d6ea890?w=600&q=80", bodyColor:"#FF9900", accentColor:"#FFFF00"},
+  {breed:"Lovebird", price:135, desc:"A small, affectionate and colourful parrot.", image:"https://images.unsplash.com/photo-1497206365907-f5e630693df0?w=600&q=80", bodyColor:"#FF3399", accentColor:"#00CCFF"},
+  {breed:"White Cockatoo", price:220, desc:"An elegant all-white cockatoo, very cuddly.", image:"https://images.unsplash.com/photo-1500479694472-551d1fb6258d?w=600&q=80", bodyColor:"#FFFFFF", accentColor:"#FFCC00"},
+  {breed:"Scarlet Macaw", price:250, desc:"Bright red, yellow and blue large macaw.", image:"https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?w=600&q=80", bodyColor:"#FF0000", accentColor:"#FFCC00"},
+  {breed:"Green Cheeked Conure", price:155, desc:"Playful, quiet and great for families.", image:"https://images.unsplash.com/photo-1535083783855-76ae62b29070?w=600&q=80", bodyColor:"#009900", accentColor:"#FF6600"},
+  {breed:"Eclectus Parrot", price:240, desc:"Male is green, female is red, very calm.", image:"https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&q=80", bodyColor:"#00AA00", accentColor:"#FF0000"},
+  {breed:"Ringneck Parakeet", price:165, desc:"Green parakeet with a red ring, smart.", image:"https://images.unsplash.com/photo-1480044965905-02098d2cd6a8?w=600&q=80", bodyColor:"#00CC66", accentColor:"#FF0000"},
+  {breed:"Quaker Parrot", price:140, desc:"Chatty, funny and loves attention.", image:"https://images.unsplash.com/photo-1470093851219-36c8d0f2a6b9?w=600&q=80", bodyColor:"#00AA00", accentColor:"#00CCFF"},
+  {breed:"Caique Parrot", price:185, desc:"Clown of parrots, loves to play and bounce.", image:"https://images.unsplash.com/photo-1444464666168-49d633b86797?w=600&q=80", bodyColor:"#FF9900", accentColor:"#FFFFFF"},
+  {breed:"Pionus Parrot", price:195, desc:"Quiet, gentle and easy to keep.", image:"https://images.unsplash.com/photo-1493962853295-0fd70327578a?w=600&q=80", bodyColor:"#0066CC", accentColor:"#FF0000"},
+  {breed:"Senegal Parrot", price:170, desc:"Small, calm and good for apartments.", image:"https://images.unsplash.com/photo-1552728090-42d5d5d5d5d5?w=600&q=80", bodyColor:"#009900", accentColor:"#FFCC00"},
+  {breed:"Jardine Parrot", price:190, desc:"Orange head, smart and active.", image:"https://images.unsplash.com/photo-1552727451-6f5671e14d83?w=600&q=80", bodyColor:"#FF6600", accentColor:"#009900"},
+  {breed:"Meyers Parrot", price:175, desc:"Brown and green, quiet and friendly.", image:"https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=600&q=80", bodyColor:"#8B4513", accentColor:"#00CC66"},
+  {breed:"Hahn's Macaw", price:230, desc:"Smallest macaw, big personality.", image:"https://images.unsplash.com/photo-1589656966895-2f33e7653819?w=600&q=80", bodyColor:"#009900", accentColor:"#FF0000"},
+  {breed:"Yellow Naped Amazon", price:225, desc:"Yellow head, excellent talker.", image:"https://images.unsplash.com/photo-1591198936750-16d8e15edb9e?w=600&q=80", bodyColor:"#009900", accentColor:"#FFFF00"},
+  {breed:"Double Yellow Head Amazon", price:235, desc:"Bright yellow head, very social.", image:"https://images.unsplash.com/photo-1619468005516-1a8a0a0a0a0a?w=600&q=80", bodyColor:"#009900", accentColor:"#FFFF00"},
+  {breed:"Blue Fronted Amazon", price:215, desc:"Blue forehead, playful and talkative.", image:"https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=600&q=80", bodyColor:"#009900", accentColor:"#0066FF"},
+  {breed:"Red Lored Amazon", price:205, desc:"Red forehead, gentle and funny.", image:"https://images.unsplash.com/photo-1574068468668-a05a11f871da?w=600&q=80", bodyColor:"#009900", accentColor:"#FF0000"},
+  {breed:"Galah Cockatoo", price:200, desc:"Pink and grey, very affectionate.", image:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&q=80", bodyColor:"#FF99CC", accentColor:"#999999"},
+  {breed:"Sulphur Crested Cockatoo", price:245, desc:"White with yellow crest, very loud.", image:"https://images.unsplash.com/photo-1444464666168-49d633b86797?w=600&q=80", bodyColor:"#FFFFFF", accentColor:"#FFCC00"},
+  {breed:"Major Mitchell Cockatoo", price:252, desc:"Pink and white, beautiful and rare.", image:"https://images.unsplash.com/photo-1605092676920-8ac5ae40c0d8?w=600&q=80", bodyColor:"#FF99CC", accentColor:"#FFFFFF"},
+  {breed:"Pineapple Conure", price:150, desc:"Colourful conure, cuddly and sweet.", image:"https://images.unsplash.com/photo-1552727451-6f5671e14d83?w=600&q=80", bodyColor:"#FF9900", accentColor:"#009900"},
+  {breed:"Turquoise Conure", price:160, desc:"Blue-green conure, calm and loving.", image:"https://images.unsplash.com/photo-1522858547137-f1dcec554f55?w=600&q=80", bodyColor:"#00CCCC", accentColor:"#009900"},
 ];
 async function fetchWithTimeout(url, timeoutMs = 8000){
   const controller = new AbortController();
@@ -1230,12 +1230,12 @@ function getBookedPets(){ try{ return JSON.parse(localStorage.getItem('bookedPet
 function saveBookedPets(list){ localStorage.setItem('bookedPets', JSON.stringify(list)); }
 
 function depositHalfToBook(){
-  const msg = document.getElementById('checkoutMsg') || document.getElementById('cartMsg') || document.getElementById('balanceInfo');
+  const msg = document.getElementById('checkoutMsg') || document.getElementById('cartMsg') || document.getElementById('balanceInfo') || document.getElementById('orderMessage');
   if(!cart || cart.length === 0){
     if(msg){ msg.style.color='red'; msg.textContent='Your cart is empty'; }
     return;
   }
-  let total = 0;
+  let total = 0;4
   cart.forEach(item=>{ total += Number(item.price||0); });
   let totalDeposit = total * 0.5;
   let wallet = getBalance();
@@ -1348,7 +1348,7 @@ function renderBookedPets(){
           info.innerText = '✅ Deposit 50% to book: ' + formatUsd(need50) + ' | Your wallet: ' + formatUsd(getBalance());
           info.style.color = "green";
         } else {
-          btn.disabled = true;
+          btn.disabled = false;
           btn.style.background = "#ccc";
           info.innerText = '❌ Not enough for deposit. Need ' + formatUsd(need50) + ', you have ' + formatUsd(getBalance()) + '. Top up first.';
           info.style.color = "red";
