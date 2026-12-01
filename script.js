@@ -522,8 +522,10 @@ showPets = function(type){
       parrotOutOfStockMessage = document.createElement('div');
       parrotOutOfStockMessage.textContent = "OUT OF STOCK!! We'll be back soon with more parrots 🦜🦜";
       parrotOutOfStockMessage.style.cssText = 'position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#fff;font-size:24px;font-weight:bold;';
+      parrotOutOfStockMessage.insertAdjacentHTML('afterbegin', '<button onclick="goBackToHome()" style="position:absolute;top:24px;left:24px;padding:10px 24px;background:#ff6b00;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer;">← Back</button>');
       document.body.appendChild(parrotOutOfStockMessage);
     }
+    history.pushState({page:'parrots'}, '', '#parrots');
     if(pageElementDisplays.size === 0){
       Array.from(document.body.children).forEach(element => {
         if(element !== parrotOutOfStockMessage){
@@ -795,6 +797,7 @@ async function topUpWallet(){
             button.disabled = false;
           }
         })();
+
       },
       onClose: () => {
         if(!paymentCompleted){
@@ -1378,3 +1381,9 @@ function renderBookedPets(){
   };
 }
 )();
+
+function goBackToHome(){
+  goHome();
+}
+
+window.addEventListener('popstate', goBackToHome);
