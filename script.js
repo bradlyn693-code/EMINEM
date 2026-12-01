@@ -521,20 +521,12 @@ showPets = function(type){
     if(!parrotOutOfStockMessage){
       parrotOutOfStockMessage = document.createElement('div');
       parrotOutOfStockMessage.textContent = "OUT OF STOCK!! We'll be back soon with more parrots 🦜🦜";
-      parrotOutOfStockMessage.style.cssText = 'position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#fff;font-size:24px;font-weight:bold;';
-      parrotOutOfStockMessage.insertAdjacentHTML('afterbegin', '<button onclick="goBackToHome()" style="position:absolute;top:24px;left:24px;padding:10px 24px;background:#ff6b00;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer;">← Back</button>');
-      document.body.appendChild(parrotOutOfStockMessage);
+      parrotOutOfStockMessage.style.cssText = 'display:block;margin:16px 0;padding:24px;background:#fff;font-size:24px;font-weight:bold;text-align:center;border-radius:12px;';
+      parrotOutOfStockMessage.insertAdjacentHTML('afterbegin', '<button onclick="goBackToHome()" style="display:block;margin:0 auto 12px;padding:10px 24px;background:#ff6b00;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer;">← Back</button>');
+      document.getElementById('pageTitle').insertAdjacentElement('afterend', parrotOutOfStockMessage);
     }
     history.pushState({page:'parrots'}, '', '#parrots');
-    if(pageElementDisplays.size === 0){
-      Array.from(document.body.children).forEach(element => {
-        if(element !== parrotOutOfStockMessage){
-          pageElementDisplays.set(element, element.style.display);
-          element.style.display = 'none';
-        }
-      });
-    }
-    parrotOutOfStockMessage.style.display = 'flex';
+    parrotOutOfStockMessage.style.display = 'block';
     return;
   }
   if(parrotOutOfStockMessage){
