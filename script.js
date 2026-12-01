@@ -1167,7 +1167,13 @@ document.getElementById('menuBtn').addEventListener('click', toggleSidePanel);
 document.getElementById('closeSidebarBtn').addEventListener('click', toggleSidePanel);
 document.getElementById('panelOverlay').addEventListener('click', toggleSidePanel);
 document.getElementById('sidebar').querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
+  link.addEventListener('click', event => {
+    if(link.dataset.type){
+      event.preventDefault();
+      showPets(link.dataset.type);
+      closeSidePanel();
+      return;
+    }
     if(window.matchMedia('(max-width: 1024px)').matches) closeSidePanel();
   });
 });
