@@ -514,7 +514,32 @@ let _originalLoad = typeof loadPets === 'function' ? loadPets : null;
 
 // Don't let showPets run when empty - wait a bit and retry
 let _oldShow = showPets;
+let parrotOutOfStockMessage = null;
+let pageElementDisplays = new Map();
 showPets = function(type){
+  if(type === 'parrot'){
+    if(!parrotOutOfStockMessage){
+      parrotOutOfStockMessage = document.createElement('div');
+      parrotOutOfStockMessage.textContent = "OUT OF STOCK!! We'll be back soon with more parrots 🦜🦜";
+      parrotOutOfStockMessage.style.cssText = 'position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#fff;font-size:24px;font-weight:bold;';
+      document.body.appendChild(parrotOutOfStockMessage);
+    }
+    if(pageElementDisplays.size === 0){
+      Array.from(document.body.children).forEach(element => {
+        if(element !== parrotOutOfStockMessage){
+          pageElementDisplays.set(element, element.style.display);
+          element.style.display = 'none';
+        }
+      });
+    }
+    parrotOutOfStockMessage.style.display = 'flex';
+    return;
+  }
+  if(parrotOutOfStockMessage){
+    parrotOutOfStockMessage.style.display = 'none';
+    pageElementDisplays.forEach((display, element) => { element.style.display = display; });
+    pageElementDisplays.clear();
+  }
   if(!allPets || allPets.length===0){
     setTimeout(()=>showPets(type), 500);
     let t=document.getElementById("pageTitle");
@@ -830,17 +855,17 @@ function payNow(country) {
   const email = document.getElementById("custEmail") ? document.getElementById("custEmail").value.trim() : "";const address = document.getElementById("custAddress") ? document.getElementById("custAddress").value : "";
   const msg = document.getElementById("orderMessage");
   country = country || document.getElementById("country")?.value || "";
- 
-
-if (!country || !address || !phone || !email) {
-    if (msg) { msg.style.color = "red"; msg.innerText = "Please select a country and enter your address, phone, and email."; }
+  if(cart.length === 0){
+    if(msg){ msg.style.color = "red"; msg.textContent = "Cart is empty"; }
     return;
   }
-    const total = cart.reduce((s, p) => s + Number(p.price || 0), 0);
-
-  if (getBalance() < total) {
-    msg.style.color = "red";
-    msg.textContent = "* Top up wallet first";
+  const total = cart.reduce((s, p) => s + Number(p.price || 0), 0);
+  if(getBalance() < total){
+    if(msg){ msg.style.color = "red"; msg.textContent = "* Top up wallet first"; }
+    return;
+  }
+  if (!country || !address || !phone || !email) {
+    if (msg) { msg.style.color = "red"; msg.innerText = "Please select a country and enter your address, phone, and email."; }
     return;
   }
   setBalance(getBalance() - total);
@@ -1230,17 +1255,17 @@ function getBookedPets(){ try{ return JSON.parse(localStorage.getItem('bookedPet
 function saveBookedPets(list){ localStorage.setItem('bookedPets', JSON.stringify(list)); }
 
 function depositHalfToBook(){
-  const msg = document.getElementById('checkoutMsg') || document.getElementById('cartMsg') || document.getElementById('balanceInfo') || document.getElementById('orderMessage');
+  const msg = document.getElementById('orderMessage');
   if(!cart || cart.length === 0){
-    if(msg){ msg.style.color='red'; msg.textContent='Your cart is empty'; }
+    if(msg){ msg.style.color='red'; msg.textContent='Cart is empty'; }
     return;
   }
-  let total = 0;4
+  let total = 0;
   cart.forEach(item=>{ total += Number(item.price||0); });
   let totalDeposit = total * 0.5;
   let wallet = getBalance();
   if(wallet < totalDeposit){
-    if(msg){ msg.style.color='red'; msg.textContent='Not enough balance for 50% deposit. Need $' + totalDeposit.toFixed(2) + ', you have $' + wallet.toFixed(2); }
+    if(msg){ msg.style.color='red'; msg.textContent='Not enough balance for 50% deposit'; }
     return;
   }
   setBalance(wallet - totalDeposit);
@@ -1339,6 +1364,7 @@ function renderBookedPets(){
     try{
       const btn = document.getElementById('checkoutBtn');
       const info = document.getElementById('balanceInfo');
+      if(btn) btn.disabled = false;
       if(btn && info && cart && cart.length){
         const total = cart.reduce((s,p)=> s + Number(p.price||0), 0);
         const need50 = total / 2;
