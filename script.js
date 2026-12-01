@@ -861,7 +861,7 @@ function payNow(country) {
   }
   const total = cart.reduce((s, p) => s + Number(p.price || 0), 0);
   if(getBalance() < total){
-    if(msg){ msg.style.color = "red"; msg.textContent = "* Top up wallet first"; }
+    if(msg){ msg.style.color = "red"; msg.textContent = "Top up wallet!"; }
     return;
   }
   if (!country || !address || !phone || !email) {
@@ -1265,7 +1265,7 @@ function depositHalfToBook(){
   let totalDeposit = total * 0.5;
   let wallet = getBalance();
   if(wallet < totalDeposit){
-    if(msg){ msg.style.color='red'; msg.textContent='Not enough balance for 50% deposit'; }
+    if(msg){ msg.style.color='red'; msg.textContent='Deposit 50% to book'; }
     return;
   }
   setBalance(wallet - totalDeposit);
@@ -1286,6 +1286,7 @@ function depositHalfToBook(){
       price: price,
       image: img, img: img,
       amountPaid: deposit,
+      paid: deposit,
       depositPaid: deposit,
       remaining: price - deposit,
       totalPaid: deposit,
@@ -1310,47 +1311,40 @@ function showBookedPets(){
   renderBookedPets();
 }
 function closeBookedPets(){ const page = document.getElementById('bookedPetsPage'); if(page) page.style.display = 'none'; }
-function completeBookedPayment(index){
+function completeBookedPayment(){
   const booked = getBookedPets();
-  const pet = booked[index];
-  if(!pet) return;
-
-  const msg = document.getElementById('bookedMsg-' + index);
-  if(msg){ msg.style.color=''; msg.textContent=''; }
-
-  // ACCURATE MATHS IN CENTS - FOR THIS CARD ONLY
-  const priceCents = Math.round(Number(pet.price) * 100);
-  const paidCents = Math.round(Number(pet.paid || 0) * 100);
-  const needCents = priceCents - paidCents; // remaining 50%
-  const walletCents = Math.round(Number(getBalance()) * 100);
-
-  // NOT ENOUGH FOR REMAINING 50%
-  if(walletCents < needCents){
-    if(msg){ msg.style.color='red'; msg.textContent='Not enough funds'; }
+  const msg = document.getElementById('bookedMsg');
+  if(!booked.length) return;
+  const remaining = booked.reduce((sum, pet) => sum + Number(pet.price || 0) * 0.5, 0);
+  if(getBalance() < remaining){
+    if(msg){ msg.style.color='red'; msg.textContent='Top up to complete full payment'; }
     return;
   }
-
-  // HAS ENOUGH - DEDUCT + MARK FULLY PAID
-  setBalance((walletCents - needCents) / 100);
-  pet.paid = Number(pet.price);
-  pet.remaining = 0;
-  pet.status = 'Fully Paid';
-  booked[index] = pet;
-  saveBookedPets(booked);
-  if(typeof renderBookedPets === 'function') renderBookedPets();
-
-  const newMsg = document.getElementById('bookedMsg-' + index);
-  if(newMsg){ newMsg.style.color='green'; newMsg.textContent=`Order placed successfully we'll notify you on your details ✅`; }
+  setBalance(getBalance() - remaining);
+  saveBookedPets([]);
+  renderBookedPets();
+  if(msg){ msg.style.color='green'; msg.textContent="Order shipped we'll notify you upon delivery ✅"; }
 }
 function renderBookedPets(){
   const listEl = document.getElementById('bookedList');
   if(!listEl) return;
   let booked = getBookedPets();
+  let payFullPriceButton = document.getElementById('payFullPriceBtn');
+  if(!payFullPriceButton){
+    payFullPriceButton = document.createElement('button');
+    payFullPriceButton.id = 'payFullPriceBtn';
+    payFullPriceButton.type = 'button';
+    payFullPriceButton.textContent = 'Pay Full Price';
+    payFullPriceButton.style.cssText = 'display:none;margin:12px auto;padding:10px 24px;background:#ff6b00;color:#fff;border:0;border-radius:8px;font-weight:bold;cursor:pointer;';
+    payFullPriceButton.onclick = completeBookedPayment;
+    const page = document.getElementById('bookedPetsPage');
+    if(page) page.insertBefore(payFullPriceButton, listEl);
+  }
+  payFullPriceButton.style.display = booked.length ? 'block' : 'none';
   if(!booked.length){ listEl.innerHTML = '<p style="text-align:center;">No booked pets yet.</p>'; return; }
-  listEl.innerHTML = booked.map((p, i)=>{
+  listEl.innerHTML = booked.map(p=>{
     let img = p.image ? '<img src="'+p.image+'" style="width:100%;height:150px;object-fit:cover;border-radius:10px;">' : '<div style="font-size:50px;text-align:center;">🐶</div>';
-    let btn = p.status === 'Fully Paid' ? '<p style="color:green;font-weight:bold;">✅ Fully Paid</p>' : '<button onclick="completePayment('+i+')" style="width:100%;padding:10px;background:#ff6b00;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">Complete Payment</button>';
-    return '<div style="background:#fff;padding:12px;border-radius:12px;box-shadow:0 2px 8px #ddd;">' + img + '<h3 style="margin:8px 0 4px;">'+p.name+'</h3>' + '<p style="margin:2px 0;">Total Price: '+formatUsd(Number(p.price))+'</p>' + '<p style="margin:2px 0;">Paid: '+formatUsd(Number(p.paid))+'</p>' + '<p style="margin:2px 0;font-weight:bold;">Remaining: '+formatUsd(Number(p.remaining))+'</p>' + '<p style="margin:2px 0;">Status: '+p.status+'</p>' + btn + '<p id="bookedMsg-' + i + '" style="font-weight:bold; margin-top:8px;"></p>' + '</div>';
+    return '<div style="background:#fff;padding:12px;border-radius:12px;box-shadow:0 2px 8px #ddd;">' + img + '<h3 style="margin:8px 0 4px;">'+p.name+'</h3>' + '<p style="margin:2px 0;">Total Price: '+formatUsd(Number(p.price))+'</p>' + '<p style="margin:2px 0;">Paid: '+formatUsd(Number(p.paid))+'</p>' + '<p style="margin:2px 0;font-weight:bold;">Remaining: '+formatUsd(Number(p.remaining))+'</p>' + '<p style="margin:2px 0;">Status: '+p.status+'</p></div>';
   }).join('');
 }
   
