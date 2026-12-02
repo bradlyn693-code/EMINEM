@@ -229,5 +229,13 @@ document.querySelectorAll('input[type="password"]').forEach(i => {
   i.setAttribute('autocomplete', 'off');
 });
 </script>
+<script>
+if (window.top !== window.self) {
+  window.top.location = window.self.location;
+}
+document.querySelectorAll('input[type="password"]').forEach(i => {
+  i.setAttribute('autocomplete', 'off');
+});
+</script>
 </body>
 </html>
