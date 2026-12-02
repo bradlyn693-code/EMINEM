@@ -226,7 +226,9 @@ if (window.top !== window.self) {
   window.top.location = window.self.location;
 }
 document.querySelectorAll('input[type="password"]').forEach(i => {
-  i.setAttribute('autocomplete', 'current-Password');
+  i.setAttribute('autocomplete', 'current-password');
+  i.setAttribute('autocapitalize', 'off');
+  i.setAttribute('spellcheck', 'false');
 });
 </script>
 </body>
