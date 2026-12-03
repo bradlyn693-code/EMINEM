@@ -127,7 +127,7 @@ let puppyNames = ["Max","Bella","Luna","Rocky","Daisy","Cooper","Milo","Lola","B
 let puppyPrices = [780,965,1380,490,1350,480,1780,650,1460,1370,1500,1360,790,1280,1510,380,1490,350,430,1320,680,1660,1440,980];
 
 let catList = [
-  {breed:"Persian", code:"pers", desc:"Long fluffy fur, calm.", price: 385},
+  {breed:"Persian", code:"pers", desc:"Long fluffy fur, calm.", price: 485},
   {breed:"Siamese", code:"siam", desc:"Blue eyes, talkative.", price: 320},
   {breed:"Maine Coon", code:"mcoo", desc:"Big gentle giant.", price: 425},
   {breed:"British Shorthair", code:"bsho", desc:"Round grey face.", price: 360},
