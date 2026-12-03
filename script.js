@@ -3,7 +3,6 @@ function toggleSidePanel(){
   const sidebar = document.getElementById('sidebar');
   const overlay = document.getElementById('panelOverlay');
   const menuButton = document.getElementById('menuBtn');
-  if(!window.matchMedia('(max-width: 1024px)').matches) return;
   const isOpen = sidebar.classList.toggle('open');
   if(overlay) overlay.classList.toggle('active', isOpen);
   if(menuButton) menuButton.setAttribute('aria-expanded', String(isOpen));
@@ -1385,3 +1384,10 @@ function goBackToHome(){
 }
 
 window.addEventListener('popstate', goBackToHome);
+// Force menu button click on laptop
+document.addEventListener('DOMContentLoaded', () => {
+  const btn = document.getElementById('menuBtn');
+  if(btn){
+    btn.addEventListener('click', toggleSidePanel);
+  }
+});
